@@ -1,7 +1,26 @@
-import { env } from "./config/env.js";
-import app from "./app.js";
+// server/src/server.js
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import dotenv from 'dotenv';
+import authRoutes from './routes/auth.routes.js';   // ← Must have .js extension
 
+dotenv.config();
 
-app.listen(env.PORT, "0.0.0.0", () => {
-console.log(`API running on http://localhost:${env.PORT}`);
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(helmet());
+app.use(cors());
+app.use(express.json());
+
+// API Routes
+app.use('/api/auth', authRoutes);
+
+app.get('/', (req, res) => {
+  res.send('✅ Standard Union Capital Backend is running...');
+});
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

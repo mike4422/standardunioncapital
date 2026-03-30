@@ -10,6 +10,7 @@ import CustomerFeedbackSection from "../components/CustomerFeedbackSection";
 import ServicesSection from "../components/ServicesSection";
 import ContactUsSection from "../components/ContactUsSection";
 import PartnersSection from "../components/PartnersSection";
+import LoanSection from "../components/LoanSection";
 
 export default function Landing() {
   return (
@@ -17,6 +18,7 @@ export default function Landing() {
       <HeroSlider />
       <AccountsSection />
       <ServicesSection />
+      <LoanSection />
       <MissionVisionSection />
       <PartnersSection />
       <InvestmentPlans />

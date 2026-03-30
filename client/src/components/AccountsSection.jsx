@@ -1,82 +1,86 @@
-export default function AccountsSection() {
-  const cards = [
-    {
-      title: "Saving Account",
-      img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1600&auto=format&fit=crop",
-      alt: "Person reviewing savings goals and coins in a glass jar",
-      text:
-        "Earn competitive interest with flexible access to your funds. Set goals, track progress, and automate deposits to grow your savings with confidence.",
-    },
-    {
-      title: "Current Account",
-      img: "https://images.unsplash.com/photo-1523958203904-cdcb402031fd?q=80&w=1600&auto=format&fit=crop",
-      alt: "Professional using a debit card and laptop in an office",
-      text:
-        "Everyday banking built for speed and reliability. Get a debit card, instant alerts, and seamless payments for your daily transactions.",
-    },
-    {
-      title: "Fixed Deposit Account",
-      img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1600&auto=format&fit=crop",
-      alt: "Stacked coins and a growing chart representing fixed deposits",
-      text:
-        "Lock in your funds and earn higher, guaranteed returns over a set term. Choose from flexible tenors and enjoy predictable growth.",
-    },
-  ];
+// client/src/components/ServicesSection.jsx
+import React from 'react';
+import { Link } from "react-router-dom";
+import { CreditCard, DollarSign, ShieldCheck } from 'lucide-react';
 
+const defaultServices = [
+  {
+    key: 'cards',
+    title: 'Cards',
+    desc: 'Flexible debit and credit card options with contactless payments, rewards and global acceptance.',
+    Icon: CreditCard,
+    link: '#cards',
+  },
+  {
+    key: 'loans',
+    title: 'Loans',
+    desc: 'Personal, business, and home loans with competitive rates and flexible repayment plans.',
+    Icon: DollarSign,
+    link: '/loans',        // Uses React Router Link
+  },
+  {
+    key: 'insurances',
+    title: 'Insurances',
+    desc: 'Comprehensive protection for life, assets, travel, and what matters most to you.',
+    Icon: ShieldCheck,
+    link: '#insurances',
+  },
+];
+
+export default function ServicesSection({ services = defaultServices }) {
   return (
-    <section className="bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-14">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-bold text-dark">
-            Banking Made Simple, Built for You
-          </h1>
-          <p className="mt-3 text-dark/70">
-            Explore secure account options tailored for saving, everyday use, and long-term growth at
-            <span className="font-semibold"> Standard Union Capital</span>.
+    <section className="py-20 bg-white">
+      <div className="max-w-6xl mx-auto px-4 lg:px-8">
+        {/* Premium Header */}
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-dark leading-tight">
+            Banking services that work for you
+          </h2>
+          <p className="mt-5 text-xl text-dark/70">
+            From everyday banking to loans and protection — everything you need in one trusted place.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {cards.map((c) => (
-            <article
-              key={c.title}
-              className="group rounded-2xl border bg-white shadow-sm hover:shadow-md transition overflow-hidden"
+        {/* Cards Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {services.map((s) => (
+            <div
+              key={s.key}
+              className="group bg-white border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col h-full"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src={c.img}
-                  alt={c.alt}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
-                />
+              {/* Icon */}
+              <div className="flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 text-primary mb-6 group-hover:scale-110 transition-transform">
+                <s.Icon className="w-9 h-9" />
               </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-dark">{c.title}</h3>
-                <p className="mt-2 text-sm text-dark/70 leading-relaxed">
-                  {c.text}
-                </p>
-                <div className="mt-4 flex items-center gap-2">
+
+              <h3 className="text-2xl font-semibold text-dark">{s.title}</h3>
+
+              <p className="mt-3 text-dark/70 flex-1 leading-relaxed">
+                {s.desc}
+              </p>
+
+              {/* CTA */}
+              <div className="mt-8">
+                {s.link.startsWith('/') ? (
+                  <Link
+                    to={s.link}
+                    className="inline-flex items-center justify-center w-full btn-primary py-3.5 text-base font-semibold"
+                  >
+                    Learn more
+                  </Link>
+                ) : (
                   <a
-                    href="#"
-                    className="text-primary text-sm font-medium hover:underline"
-                    aria-label={`Learn more about ${c.title}`}
+                    href={s.link}
+                    className="inline-flex items-center justify-center w-full btn-primary py-3.5 text-base font-semibold"
                   >
                     Learn more
                   </a>
-                  <span className="text-dark/30">•</span>
-                  <a
-                    href="/signup"
-                    className="text-sm font-medium text-dark hover:text-primary"
-                    aria-label={`Open ${c.title}`}
-                  >
-                    Open Account
-                  </a>
-                </div>
+                )}
               </div>
-            </article>
+            </div>
           ))}
         </div>
       </div>
     </section>
   );
-}
+};

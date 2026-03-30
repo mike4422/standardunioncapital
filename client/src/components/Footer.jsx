@@ -16,12 +16,12 @@ export default function FooterSection() {
         <div className="md:col-span-1">
           <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
           <ul className="space-y-2 text-gray-300 text-sm">
-            <li><a href="#services" className="hover:text-white transition">Services</a></li>
-            <li><a href="#loans" className="hover:text-white transition">Loans</a></li>
-            <li><a href="#about" className="hover:text-white transition">About Us</a></li>
-            <li><a href="#who-we-are" className="hover:text-white transition">Who We Are</a></li>
-            <li><a href="#contact" className="hover:text-white transition">Contact</a></li>
-            <li><a href="#faq" className="hover:text-white transition">FAQ</a></li>
+            <li><a href="/services" className="hover:text-white transition">Services</a></li>
+            <li><a href="/loans" className="hover:text-white transition">Loans</a></li>
+            <li><a href="/about" className="hover:text-white transition">About Us</a></li>
+            <li><a href="/who-we-are" className="hover:text-white transition">Who We Are</a></li>
+            <li><a href="/contact" className="hover:text-white transition">Contact</a></li>
+            <li><a href="/faq" className="hover:text-white transition">FAQ</a></li>
           </ul>
         </div>
 
@@ -29,13 +29,13 @@ export default function FooterSection() {
         <div className="md:col-span-1">
           <h3 className="text-lg font-semibold mb-4">Resources</h3>
           <ul className="space-y-2 text-gray-300 text-sm">
-            <li><a href="#business-banking" className="hover:text-white transition">Business Banking</a></li>
-            <li><a href="#mobile-banking" className="hover:text-white transition">Mobile Banking</a></li>
-            <li><a href="#online-banking" className="hover:text-white transition">Online Banking</a></li>
-            <li><a href="#investment-services" className="hover:text-white transition">Investment Services</a></li>
-            <li><a href="#blog" className="hover:text-white transition">Blog</a></li>
-            <li><a href="#privacy" className="hover:text-white transition">Privacy Policy</a></li>
-            <li><a href="#terms" className="hover:text-white transition">Terms & Conditions</a></li>
+            <li><a href="/business-banking" className="hover:text-white transition">Business Banking</a></li>
+            <li><a href="/mobile-banking" className="hover:text-white transition">Mobile Banking</a></li>
+            <li><a href="/login" className="hover:text-white transition">Online Banking</a></li>
+            <li><a href="/investment-services" className="hover:text-white transition">Investment Services</a></li>
+            <li><a href="/blog" className="hover:text-white transition">Blog</a></li>
+            <li><a href="/privacy" className="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="/terms" className="hover:text-white transition">Terms & Conditions</a></li>
           </ul>
         </div>
 
